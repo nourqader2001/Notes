@@ -1,0 +1,141 @@
+.profile-page-wrapper {
+  max-width: 550px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.sep{
+    margin: 0 2px;
+    color: #dbdbde;
+    font-weight: normal;
+    text-shadow: none;
+}
+.profile-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: 0;
+  color: #343a40;
+  text-transform: capitalize;
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  .profile-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #dee2e6;
+  display: block;
+  }
+
+  .profile-title {
+    font-size: 1.25rem;  
+    font-weight: 700;
+    color: #212529;
+  }
+  .profile-subtitle{
+    font-weight: 500;
+  color: #6c757d;
+  }
+}
+
+.info-card {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 0.75rem;   
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e9ecef;
+
+  .info-label {
+    font-size: 0.85rem; 
+    font-weight: 600;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+  }
+
+  .info-value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #212529;
+  }
+}
+
+button.btn-primary {
+  width: 100%;
+  padding: 0.65rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+
+   background-color: #000; 
+   color: #fff; 
+   border: 1px solid #000;
+
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: #343536;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background-color: #adb5bd;
+    border-color: #adb5bd;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 575.98px) {
+  .profile-page-wrapper {
+    max-width: 95%;
+    padding: 0.5rem;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .profile-title {
+      font-size: 1.1rem;
+    }
+
+    .profile-image {
+      width: 50px;
+      height: 50px;
+    }
+  }
+
+  .info-card {
+    padding: 0.65rem;
+
+    .info-label {
+      font-size: 0.8rem;
+    }
+
+    .info-value {
+      font-size: 0.9rem;
+    }
+  }
+
+  button.btn-primary {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+}

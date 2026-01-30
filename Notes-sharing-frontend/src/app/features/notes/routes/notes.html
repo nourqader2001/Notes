@@ -1,0 +1,382 @@
+<div class="notes-page container-fluid">
+  <!-- Navbar -->
+  <app-notes-navbar
+    [currentUser]="currentUser"
+    [pendingInvites]="pendingInvites"
+    [sharesList]="sharesList"
+    (resendInvite)="resendInvite($event)"
+    (revokeShareEvent)="onRevokeShare($event)"
+    (openPending)="openPendingInvites()"
+    (search)="onSearchNotes($event)"
+    (openAddNote)="handleOpenAddNote()">
+  </app-notes-navbar>
+  <!-- Flex container: Sidebar + Main content -->
+ <div class="notes-content-wrapper d-flex" style="gap: 1rem;">
+
+    <!-- Sidebar -->
+    <div class="notes-sidebar sidebar">
+      <button class="btn-add-note" (click)="onToggleForm()">
+        <i class="bi bi-plus-lg"></i> Add Note
+      </button>
+     <ul class="vertical-sidenav mt-3">
+  <li [class.active]="activeSection === 'all'" (click)="onSectionChange('all')">
+    All Notes
+  </li>
+
+  <li [class.active]="activeSection === 'my'" (click)="onSectionChange('my')">
+    My Notes
+  </li>
+
+  <li [class.active]="activeSection === 'shared'" (click)="onSectionChange('shared')">
+    Shared With Me
+  </li>
+
+  <li [class.active]="activeSection === 'pending'" (click)="onSectionChange('pending')">
+    Pending Shared
+  </li>
+
+  <li [class.active]="activeSection === 'favorites'" (click)="onSectionChange('favorites')">
+    Favorites
+  </li>
+
+  <!-- Shares Dropdown -->
+  <li
+    [class.active]="activeSection === 'shares'"
+    (click)="onSectionChange('shares'); toggleDropdown('shares')"
+    class="sidebar-dropdown-li"
+  >
+    Shares
+  </li>
+  <!-- Pending Invites Dropdown -->
+  <li
+    [class.active]="activeSection === 'invites'"
+    (click)="onSectionChange('invites'); toggleDropdown('invites')"
+    class="sidebar-dropdown-li">
+    Pending Invites
+   </li>
+
+   <li [class.active]="activeSection === 'collections'" 
+    (click)="onSectionChange('collections')">
+  Collections
+</li>
+
+     </ul>
+    </div>
+
+   <div class="notes-main flex-grow-1">
+     <div class="notes-header mb-3">
+     <h2 class="notes-title">{{ activeSectionTitle }}</h2>
+   <!-- Note Form (ALONE) -->
+    <app-note-form
+      *ngIf="showAddForm || editingNote"
+      [newNote]="newNote"
+      [editingNote]="editingNote"
+      [showAddForm]="showAddForm"
+      [showDuplicateCard]="showDuplicateCard"
+      [duplicateMode]="duplicateMode"
+      (create)="createNote($event)"
+      (update)="onUpdate($event)"
+      (cancel)="cancelEdit()"
+      (toggleForm)="showAddForm = false">
+    </app-note-form>
+<!-- ✅ Duplicate Modal Overlay -->
+   <div *ngIf="showDuplicateCard" class="dup-overlay" (click)="showDuplicateCard=false">
+  <div class="dup-card" (click)="$event.stopPropagation()">
+
+    <h6 class="fw-bold">Duplicate title</h6>
+
+    <p>
+      A note with this title already exists.
+      You can change the name or add it anyway.
+    </p>
+
+    <div class="actions">
+      <button
+        class="btn-custom btn-secondary-light"
+        (click)="onChangeNameClick()">
+        Change name
+      </button>
+
+      <button
+        class="btn-custom btn-primary-dark"
+        (click)="onAddAnywayClick()">
+        Add Anyway
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+    <ng-container *ngIf="!showAddForm && !editingNote">
+
+    <app-notes-list
+      *ngIf="activeSection !== 'pending'
+        && activeSection !== 'shares'
+        && activeSection !== 'invites'
+        && activeSection !== 'collections'
+        && activeSection !== 'favorites'"
+      [notes]="displayedNotes"
+      [currentUser]="currentUser"
+      [activeSection]="activeSection"
+      [searchTerm]="searchTerm" 
+      (create)="createNoteFromChild($event)"
+      [emptyMessage]="emptyMessage"
+      (edit)="startEdit($event)"
+      (delete)="deleteNote($event)"
+      (share)="selectedNoteForShare = $event"
+      (viewHistory)="openHistory($event)"
+      (view)="openViewNote($event)"
+      (toggleFavoriteEvent)="handleFavoriteToggle($event)"
+      (revokeAllSharesEvent)="onRevokeAllShares($event)"
+      (addToCollection)="openAddToCollectionModal($event)">
+    </app-notes-list>
+
+          <!-- Modals -->
+    <ng-container *ngIf="activeSection === 'pending'">
+      <div class="container mt-4">
+        
+        <div class="d-flex flex-column align-items-center mb-5">
+          <div class="segmented-control">
+            <button class="segment-item" 
+                    [class.active]="pendingFilterType === 'notes'" 
+                    (click)="pendingFilterType = 'notes'">
+              <i class="bi bi-sticky-fill me-2"></i>
+              <span>Notes</span>
+              <span class="count-badge" *ngIf="pendingSharedNotes.length > 0">{{ pendingSharedNotes.length }}</span>
+            </button>
+
+            <button class="segment-item" 
+                    [class.active]="pendingFilterType === 'collections'" 
+                    (click)="pendingFilterType = 'collections'">
+              <i class="bi bi-folder-fill me-2"></i>
+              <span>Collections</span>
+              <span class="count-badge" *ngIf="pendingCollectionInvites.length > 0">{{ pendingCollectionInvites.length }}</span>
+            </button>
+
+            <div class="segment-slider" 
+                [style.transform]="pendingFilterType === 'notes' ? 'translateX(0)' : 'translateX(100%)'">
+            </div>
+          </div>
+        </div>
+    <div class="notes-grid mb-5"
+        *ngIf="pendingFilterType === 'notes' && pendingSharedNotes.length > 0">
+      <app-pending-shared-card
+        *ngFor="let note of pendingSharedNotes; trackBy: trackByShareId"
+        [note]="note"
+        (accept)="acceptSharedNote($event)"
+        (reject)="rejectSharedNote($event)">
+      </app-pending-shared-card>
+    </div>
+
+    <div *ngIf="pendingFilterType === 'notes' && pendingSharedNotes.length === 0"
+        class="empty-shares-center">
+      <i class="bi bi-sticky-fill"></i>
+      <p>No pending notes.</p>
+    </div>
+
+
+    <!-- ✅ GRID only when there are invites -->
+    <div class="notes-grid" *ngIf="pendingFilterType === 'collections' && pendingCollectionInvites.length > 0">
+      <app-pending-collection-shared-card
+        *ngFor="let invite of pendingCollectionInvites"
+        [invite]="invite"
+        (accept)="acceptCollection($event)"
+        (reject)="rejectCollection($event)">
+      </app-pending-collection-shared-card>
+    </div>
+
+    <!-- ✅ EMPTY outside grid -->
+    <div *ngIf="pendingFilterType === 'collections' && pendingCollectionInvites.length === 0" class="empty-shares-center">
+      <i class="bi bi-folder-fill"></i>
+      <p>No pending collections.</p>
+    </div>
+
+
+      </div>
+    </ng-container>
+    <ng-container *ngIf="activeSection === 'shares'">
+      <div class="container mt-4">
+        
+        <div class="d-flex flex-column align-items-center mb-5">
+          
+          <div class="segmented-control">
+            <button class="segment-item" 
+                    [class.active]="shareFilterType === 'notes'" 
+                    (click)="shareFilterType = 'notes'">
+              <i class="bi bi-sticky-fill me-2"></i>
+              <span>Notes</span>
+              <span class="count-badge" *ngIf="sharesList.length > 0">{{ sharesList.length }}</span>
+            </button>
+
+            <button class="segment-item" 
+                    [class.active]="shareFilterType === 'collections'" 
+                    (click)="shareFilterType = 'collections'">
+              <i class="bi bi-folder-fill me-2"></i>
+              <span>Collections</span>
+              <span class="count-badge" *ngIf="collectionShares.length > 0">{{ collectionShares.length }}</span>
+            </button>
+
+            <div class="segment-slider" 
+                [style.transform]="shareFilterType === 'notes' ? 'translateX(0)' : 'translateX(100%)'">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" *ngIf="shareFilterType === 'notes'">
+          <div class="col-md-6 col-lg-4" *ngFor="let share of sharesList">
+            <div class="management-card note-card">
+              <div class="card-icon">
+                <i class="bi bi-person-check-fill"></i>
+              </div>
+              <div class="card-info">
+                <h3 class="text-truncate" [title]="share.note_title">{{ share.title }}</h3>
+                <label>Recipient Email</label>
+                <span class="email-text" [title]="share.recipient_email">{{ share.recipient_email }}</span>
+                <div class="status-badge" [ngClass]="share.status">{{ share.status }}</div>
+                <div class="status-badge" [ngClass]="share.permission">{{ share.permission | uppercase }}</div>
+              </div>
+              <button class="action-btn delete" (click)="onRevokeShare(share.share_id)" title="Revoke Note Access">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+          </div>
+
+    <div *ngIf="sharesList.length === 0" class="col-12 py-5">
+      <div class="empty-shares-center">
+        <i class="bi bi-sticky-fill"></i>
+        <p>No shared notes yet.</p>
+      </div>
+    </div>
+
+
+        </div>
+
+        <div class="row g-4" *ngIf="shareFilterType === 'collections'">
+          <div class="col-md-6 col-lg-4" *ngFor="let share of collectionShares">
+            <div class="management-card collection-card">
+              <div class="card-icon">
+                <i class="bi bi-folder-check"></i>
+              </div>
+              <div class="card-info">
+                <h3 class="text-truncate" [title]="share.collection_name">{{ share.collection_name }}</h3>
+                <label>Recipient Email</label>
+                <span class="email-text" [title]="share.recipient_email">{{ share.recipient_email }}</span>
+                <div class="status-badge" [ngClass]="share.status">{{ share.status }}</div>
+                <div class="status-badge" [ngClass]="share.permission">{{ share.permission | uppercase }}</div>
+              </div>
+                  <button class="action-btn delete" 
+                      (click)="onRevokeCollectionShare(share)">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="collectionShares.length === 0" class="col-12 text-center py-5">
+      <div class="empty-shares-center">
+        <i class="bi bi-folder-fill "></i>
+        <p>No shared collections yet.</p>
+      </div>
+    </div>
+
+        </div>
+
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSection === 'invites'">
+      <div class="container mt-4">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4" *ngFor="let invite of pendingInvites">
+            <div class="management-card invite-item">
+              <div class="card-icon invite">
+                <i class="bi bi-envelope-paper-fill"></i>
+              </div>
+              <div class="card-info">
+                <label>Pending Invitation</label>
+                <span class="email-text">{{ invite.email }}</span> 
+              </div>
+              <button class="btn-resend" (click)="resendInvite(invite.registration_id)">
+                <i class="bi bi-arrow-clockwise"></i> Resend
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="pendingInvites.length === 0" class="col-12 text-center py-5">
+            <div class="empty-shares-center">
+              <i class="bi bi-send-x text-muted"></i>
+              <p class="mt-3">No pending registration invites.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+      <ng-container *ngIf="activeSection === 'collections'">
+        <div class="collection-parent">
+       <app-collections
+        [favoriteIds]="apiFavoriteCollectionIds"
+        (collectionsChanged)="onCollectionsChanged($event)"
+        (toggleFavorite)="handleCollectionFavoriteToggle($event)"
+        (openCollection)="openCollectionNotes($event)"
+        (refreshAllNotes)="notesService.loadNotes()"
+        (shared)="onCollectionShared()"
+        (sharesChanged)="loadCollectionShares()">
+       </app-collections>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="activeSection === 'favorites'">
+        <app-favorites
+          [currentUser]="currentUser"
+          [notes]="favoriteNotes"
+          (toggleCollectionFavoriteEvent)="handleCollectionFavoriteToggle($event)"
+          (toggleFavoriteEvent)="handleFavoriteToggle($event)">
+        </app-favorites>
+      </ng-container>
+    </ng-container>
+      <app-pending-invites
+        *ngIf="showPendingCard"
+        [pendingInvites]="pendingInvites"
+        (resend)="resendInvite($event)"
+        (close)="showPendingCard = false">
+      </app-pending-invites>
+      <app-history-modal
+        [history]="selectedNoteHistory"
+        [show]="showHistoryModal"
+        [isHistoryLoading]="isHistoryLoading"
+        (close)="closeHistoryModal()">
+      </app-history-modal>
+
+    <app-view-note-model  
+      *ngIf="showViewModal && selectedNoteForView"
+      [note]="selectedNoteForView"
+      (close)="showViewModal = false; selectedNoteForView = null">  
+    </app-view-note-model>
+<!-- Modal for adding note to collection -->
+<div *ngIf="showAddToCollectionModal" class="collections-modal-overlay">
+  <div class="collections-modal">
+    <h5>Select Collection</h5>
+    <div class="collections-list">
+      <div *ngIf="collections.length === 0" class="no-collections">
+        <i class="bi bi-folder-x d-block fs-2 mb-2"></i>
+        No collections found
+      </div>
+      <div *ngFor="let c of myCollectionsForModal">
+       <button class="collection-item-btn" (click)="addNoteToCollection(c.id)">
+         {{ c.name }}
+       </button>
+</div>
+
+    </div>
+    <button class="btn-close-modal" (click)="showAddToCollectionModal = false">
+      Close
+    </button>
+  </div>
+</div>
+ <app-share-card
+  *ngIf="selectedNoteForShare"
+  [note]="selectedNoteForShare"
+  (share)="shareNote($event.note, $event.emails, $event.permission)"
+  (close)="selectedNoteForShare = null">
+ </app-share-card>
+  </div> <!-- end notes-content-wrapper -->
+</div>

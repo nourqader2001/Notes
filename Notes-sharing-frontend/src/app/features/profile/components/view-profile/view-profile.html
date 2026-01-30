@@ -1,0 +1,26 @@
+  <div class="profile-header d-flex align-items-center gap-3 mb-4">
+  <img [src]="currentUser.profile_image ? 'http://localhost:3000/uploads/profile/' + currentUser.profile_image : defaultAvatar" class="profile-image">
+    <h2 class="profile-title">
+      {{ currentUser.name }}
+      <span class="profile-subtitle"><span class="sep">/</span> View Profile</span>
+    </h2>
+
+  </div>
+  <div class="info-card p-3 mb-3">
+    <div class="info-label">Name</div>
+    <div class="info-value">{{ currentUser.name }}</div>
+  </div>
+  <div class="info-card p-3 mb-3">
+    <div class="info-label">Email</div>
+    <div class="info-value">{{ currentUser.email }}</div>
+  </div>
+  <div class="info-card p-3 mb-3">
+    <div class="info-label">Role</div>
+    <div class="info-value">{{ currentUser.role }}</div>
+  </div>
+  <div class="info-card p-3 mb-3">
+    <div class="info-label">Phone</div>
+    <div class="info-value">{{ currentUser.phone }}</div>
+  </div>
+
+

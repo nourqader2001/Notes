@@ -1,0 +1,25 @@
+<div class="pending-shared-card">
+  <div class="card-content">
+    <div class="icon-wrapper collection-icon">
+      <i class="bi bi-folder2-open"></i>
+    </div>
+    <div class="text-wrapper">
+      <p class="note-label">Pending Collection</p>
+      <h5 class="note-title">{{ invite.collection_name || invite.name || 'Shared Collection' }}</h5>
+      <small class="owner" *ngIf="invite.owner_name">
+        <i class="bi bi-person-fill"></i> {{ invite.owner_name }}
+      </small>
+      <span class="permission-badge" *ngIf="invite.permission">
+        <i class="bi bi-shield-lock"></i> {{ invite.permission }}
+      </span>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn-action accept" (click)="onAccept()" title="Accept">
+      <i class="bi bi-check-lg"></i>
+    </button>
+    <button class="btn-action reject" (click)="onReject()" title="Reject">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+</div>

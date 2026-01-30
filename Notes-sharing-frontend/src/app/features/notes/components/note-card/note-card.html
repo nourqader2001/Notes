@@ -1,0 +1,44 @@
+<div class="note-card">
+  <div class="note-header">
+    <h6 class="note-title">{{ note.title }}</h6>
+ <button class="favorite-btn"
+        [class.active]="note.isFavorite"
+        (click)="toggleFavorite(note); $event.stopPropagation()">
+       <i class="bi" [ngClass]="note.isFavorite ? 'bi-heart-fill' : 'bi-heart'"></i>
+ </button>
+  </div>
+
+  <p class="note-content" *ngIf="canView()">
+    {{ note.content }}
+  </p>
+
+  <div class="card-footer">
+    <div class="date-wrapper">
+      <span class="date">{{ note.updatedAt | date:'mediumDate' }}</span>
+      <small *ngIf="note.owner_name" class="owner">
+        <i class="bi bi-person-fill"></i> {{ note.owner_name }}
+      </small>
+    </div>
+
+    <div class="more-wrapper"  *ngIf="canShowMenu()" (click)="toggleMenu(note.id); $event.stopPropagation()">
+      <div class="dots-icon">
+        <i class="bi bi-three-dots-vertical"></i>
+      </div>
+
+      <div class="more-menu" *ngIf="openedMenuId === note.id">
+        <button *ngIf="showViewButton()" (click)="view.emit(note)"><i class="bi bi-eye"></i> View</button>
+        <button *ngIf="canEdit()" (click)="edit.emit(note)"><i class="bi bi-pencil"></i> Edit</button>
+        <button *ngIf="canDelete()" (click)="delete.emit(note.id)"><i class="bi bi-trash"></i> Delete</button>
+        <button *ngIf="canShare()" (click)="share.emit(note)"><i class="bi bi-share"></i> Share</button>
+        <button *ngIf="canSeeHistory()" (click)="viewHistory.emit(note)"><i class="bi bi-clock-history"></i> History</button>
+        <button *ngIf="!note.share_id" (click)="onAddToCollection(note, $event)">
+          <i class="bi bi-folder-plus"></i> Add to Collection
+        </button>
+        <button *ngIf="isOwner()" class="revoke-btn" title="Revoke all shares" (click)="revokeAllShares(note); $event.stopPropagation()">
+          <i class="bi bi-person-dash-fill"></i>revoke all access
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>

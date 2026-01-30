@@ -1,0 +1,52 @@
+<div class="notes-container">
+  <!-- Empty State -->
+  <div *ngIf="notes.length === 0 && !showAddForm" class="empty-state-wrapper">
+    <div class="empty-state">
+      <div class="empty-icon">
+       <div class="empty-icon">
+         <i 
+           class="bi"
+           [ngClass]="{
+            'bi-search': searchTerm,
+            'bi-journal-plus': !searchTerm
+            }">
+          </i>
+        </div>
+      </div>
+      <h3>No notes yet</h3>
+      <p *ngIf="emptyMessage">{{ emptyMessage }}</p>
+     <button
+      *ngIf="!searchTerm && activeSection !== 'shared'"
+      type="button"
+      class="btn btn-dark"
+      (click)="showAddForm = true">
+      + Create Note
+    </button>
+    </div>
+  </div>
+  <app-note-form 
+  *ngIf="showAddForm"
+  [newNote]="newNote"
+  [showAddForm]="showAddForm"
+  (create)="onAddNote()"
+  (cancel)="showAddForm=false"
+  (toggleForm)="showAddForm=false">
+</app-note-form>
+  <!-- Notes Grid -->
+  <div class="notes-list" *ngIf="notes.length > 0">
+    <app-note-card
+      *ngFor="let note of notes"
+      [note]="note"
+      [currentUser]="currentUser"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+      (share)="onShare($event)"
+      (view)="onView($event)"
+      (toggleFavoriteEvent)="toggleFavorite($event)"
+      (addToCollection)="onAddToCollection($event)"
+      (viewHistory)="onViewHistory($event)"
+      (revokeAllSharesEvent)="onRevokeAllShares($event)">
+    </app-note-card>
+  </div>
+
+</div>

@@ -1,0 +1,36 @@
+<div class="register-page-full">
+  <form class="form-full" (ngSubmit)="onLogin()">
+    <h2>Sign in</h2>
+    <p class="text-muted">Welcome back! Please sign in to continue.</p>
+    <div *ngIf="errorMessage" class="error-box" [ngClass]="{'lockout': isLockout}">
+      <span *ngIf="!isLockout">{{ errorMessage }}</span>
+      <span *ngIf="isLockout">Account locked. Try again in {{ lockoutMinutes }} minutes.</span>
+    </div>
+    <input 
+      type="email" 
+      placeholder="Email" 
+      [(ngModel)]="credentials.email" 
+      name="email" 
+      required 
+      class="form-control"
+      (ngModelChange)="validateEmail()"
+    >
+    <input 
+      type="password" 
+      placeholder="Password" 
+      [(ngModel)]="credentials.password" 
+      name="password" 
+      required 
+      class="form-control"
+      (ngModelChange)="validatePassword()"
+    >
+    <button class="btn-dark" [disabled]="loading || errorMessage || isLockout">
+      <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+      <p class="mt-3 text-center">
+        Don't have an account? 
+        <a routerLink="/register" class="sign-up">Sign up</a>
+      </p>
+  </form>
+</div>

@@ -1,0 +1,52 @@
+<div class="create-collection-card">
+    <button class="btn-close-card" (click)="close.emit()" title="Close">
+    &times;
+  </button>
+  <div class="card-header-icon">
+    <div class="plus-icon">
+      <i class="bi bi-folder-plus"></i>
+    </div>
+    <h5>New Collection</h5>
+    <p>Organize your notes into folders</p>
+  </div>
+  <div class="input-wrapper">
+    <input
+      type="text"
+      class="custom-input"
+      placeholder="e.g. Work, Personal, Ideas..."
+      [(ngModel)]="name"
+    />
+  </div>
+
+  <button
+    class="btn-create-submit"
+    (click)="create()"
+    [disabled]="loading || !name"
+  >
+    <span *ngIf="!loading">Create Now</span>
+    <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+  </button>
+
+  <div class="error-container" *ngIf="error">
+    <i class="bi bi-exclamation-circle"></i>
+    <span>{{ error }}</span>
+  </div>
+</div>
+<!-- Duplicate Modal Overlay -->
+<div *ngIf="showDuplicateModal" class="dup-overlay" (click)="closeDuplicate()">
+  <div class="dup-card" (click)="$event.stopPropagation()">
+
+    <h6 class="fw-bold mb-2">Duplicate collection name</h6>
+
+    <p class="mb-3">
+      You already have a collection named "<b>{{ duplicateName }}</b>".
+      Please change the name.
+    </p>
+
+    <div class="actions">
+      <button type="button" class="btn-custom btn-secondary-light" (click)="closeDuplicate()">
+        Change name
+      </button>
+    </div>
+  </div>
+</div>

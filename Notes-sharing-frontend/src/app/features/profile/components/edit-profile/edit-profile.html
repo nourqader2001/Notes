@@ -1,0 +1,69 @@
+  <!-- EDIT MODE -->
+    <div *ngIf="showImageMenu" class="dropdown-backdrop" (click)="showImageMenu = false"></div>
+
+<div class="profile-header mb-3">
+
+  <!-- Image + edit -->
+  <div class="profile-image-wrapper">
+    <img
+      [src]="imagePreview || defaultAvatar"
+      class="profile-image"
+    >
+
+    <div class="edit-icon" (click)="toggleImageMenu()">
+      <i class="bi bi-pencil-fill"></i>
+    </div>
+
+    <div class="image-menu" *ngIf="showImageMenu">
+      <button class="dropdown-item" (click)="triggerFileInput()">Change Photo</button>
+      <button class="dropdown-item text-danger" (click)="removePhoto()">Remove Photo</button>
+    </div>
+
+    <input
+      type="file"
+      #fileInput
+      class="d-none"
+      (change)="onFileChange($event)"
+      accept="image/*"
+    >
+  </div>
+
+  <!-- Name -->
+  <h2 class="profile-title">
+    {{ editingUser.name }}
+    <span class="profile-subtitle">
+      <span class="sep">/</span> Edit profile
+    </span>
+  </h2>
+
+</div>
+    <div class="info-card p-3 mb-3">
+      <label class="info-label">Name</label>
+      <input type="text" class="form-control" [(ngModel)]="editingUser.name"  (input)="onInputChange()">
+      
+    </div>
+
+    <div class="info-card p-3 mb-3">
+      <label class="info-label">Phone</label>
+      <input type="text" class="form-control" [(ngModel)]="editingUser.phone"  (input)="onInputChange()">
+    </div>
+<div class="form-actions">
+  <button class="btn btn-primary" (click)="saveProfile()">
+    Save
+  </button>
+</div>
+
+  
+<!-- Success Toast -->
+   <!-- Success Toast -->
+<div class="toast-message success-toast show" *ngIf="successMessage">
+  {{ successMessage }}
+</div>
+
+<!-- Error Toast -->
+<div class="toast-message error-toast show" *ngIf="errorMessage">
+  {{ errorMessage }}
+</div>
+
+
+

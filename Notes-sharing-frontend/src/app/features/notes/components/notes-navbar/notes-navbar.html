@@ -1,0 +1,76 @@
+<nav class="dribbble-navbar">
+<!-- Left: Logo / Brand --> 
+ <div class="nav-left"> 
+  <span class="brand">Notes</span> 
+</div>
+<!-- Center: Search -->
+<div class="nav-center search-wrapper" *ngIf="showSearchBar()" [class.active]="searchValue">
+  <i class="bi bi-search search-icon"></i>
+  <input
+    type="text"
+    placeholder="Search notes..."
+    [(ngModel)]="searchValue"
+    (ngModelChange)="onSearch($event)"
+    [class.active]="searchValue"
+  />
+  <i class="bi bi-x clear-icon" *ngIf="searchValue" (click)="clearSearch()"></i>
+</div>
+  <!-- Right: Actions -->
+  <div class="nav-right">
+
+    <button class="nav-btn"
+            routerLink="/notes"
+            [class.active]="activeButton === 'notes'">
+      Notes
+    </button>
+
+  <button 
+  class="nav-btn" 
+  (click)="goToProfile()"  
+  [class.active]="activeButton === 'profile'">
+  Profile
+</button>
+
+
+    <button *ngIf="isAdmin()"
+            class="nav-btn"
+            routerLink="/dashboard"
+            [class.active]="activeButton === 'admin'">
+      Admin
+    </button>
+       <span class="welcome-msg" *ngIf="currentUser">
+    Welcome, {{ currentUser.name }}
+  </span>
+
+ <!-- Avatar Wrapper -->
+<div class="avatar-wrapper" (click)="toggleDropdownnav()">
+  <img
+    [src]="currentUser?.profile_image
+      ? 'http://localhost:3000/uploads/profile/' + currentUser.profile_image
+      : 'https://cdn.dribbble.com/assets/avatar-default-5c629cb49eac40967b7fc4762c7232c2b5f2673acef772ae404c8b0d07b0d7fb.gif'"
+    alt="Avatar"
+  />
+  <span class="status-dot"></span>
+
+  <!-- Dropdown -->
+  <div class="dropdown" [class.show]="dropdownOpen">
+    <div class="user-info">
+      <img
+        [src]="currentUser?.profile_image
+          ? 'http://localhost:3000/uploads/profile/' + currentUser.profile_image
+          : 'https://cdn.dribbble.com/assets/avatar-default-5c629cb49eac40967b7fc4762c7232c2b5f2673acef772ae404c8b0d07b0d7fb.gif'"
+        alt="Avatar"
+      />
+      <div class="name">{{ currentUser?.name }}</div>
+      
+    </div>
+    <ul>
+      <li (click)="goToProfile()">Profile</li>
+      <hr />
+      <li (click)="logout()">Sign Out</li>
+    </ul>
+  </div>
+</div>
+
+  </div>
+</nav>

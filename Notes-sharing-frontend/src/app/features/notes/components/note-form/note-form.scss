@@ -1,0 +1,126 @@
+/* ==========================
+    Note Form 
+========================== */
+.note-form {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 600px; 
+  margin: 30px auto;
+  padding: 35px 30px; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border: 1px solid #f0f0f0;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: #1a1d23;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+    color: #94a3b8; 
+    font-size: 0.95rem;
+  }
+
+  input, textarea {
+    width: 100% !important; 
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    border: 1px solid #e2e8f0;
+    background-color: #f8fafc; 
+    margin-bottom: 18px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #ea4c89; 
+      box-shadow: 0 0 0 4px rgba(234, 76, 137, 0.1);
+    }
+  }
+
+  textarea {
+    min-height: 130px;
+    resize: none; 
+  }
+
+  
+  .btn {
+    border-radius: 12px !important; 
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+
+    &.btn-primary {
+      background-color: #ea4c89 !important; 
+      color: white !important;
+      
+      &:hover:not(:disabled) {
+        background-color: #d83d79 !important;
+        transform: scale(1.02);
+      }
+
+      &:disabled {
+        background-color: #f1f5f9 !important;
+        color: #cbd5e1 !important;
+      }
+    }
+
+    &.btn-outline-primary {
+      background-color: transparent !important;
+      border: 1px solid #e2e8f0 !important;
+      color: #64748b !important;
+
+      &:hover {
+        background-color: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        color: #1e293b !important;
+      }
+    }
+  }
+
+  .btn-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: none;
+    background: transparent;
+    font-size: 1.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #ea4c89;
+      transform: scale(1.2);
+    }
+  }
+}
+
+.btn-row, .d-flex.gap-2 {
+  display: flex !important;
+  justify-content: flex-start; 
+  gap: 12px !important;
+  margin-top: 10px;
+  
+  &.btn-row {
+     justify-content: space-between; 
+  }
+}

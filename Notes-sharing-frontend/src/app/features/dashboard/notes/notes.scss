@@ -1,0 +1,227 @@
+/* ===== General Card Styling ===== */
+.card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+}
+
+/* ===== Table Styling ===== */
+.table-responsive {
+  overflow-x: auto; 
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: #fff;
+  font-family: 'Inter', sans-serif;
+  border-radius: 10px;
+
+  thead {
+    background-color: #f4f5f7;
+    th {
+      text-transform: uppercase;
+      font-size: 13px;
+      color: #4b5563;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 0.75rem 1rem;
+    }
+  }
+
+  tbody td {
+    font-size: 14px;
+    padding: 0.75rem 1rem;
+    color: #374151;
+    text-align: center;
+  }
+
+  tbody tr {
+    transition: background-color 0.2s;
+    &:hover { background-color: #fce4f0;; cursor: pointer; }
+  }
+
+  .text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ===== Buttons ===== */
+.btn-outline-primary, .btn-outline-danger, .btn-outline-success {
+  font-weight: 500;
+  border-radius: 8px;
+  transition: 0.2s;
+  font-size: 0.875rem;
+
+  &:hover { color: #fff; }
+}
+
+.btn-outline-primary { border-color: #4f46e5; &:hover { background-color: #4f46e5; } }
+.btn-outline-danger { border-color: #ef4444; &:hover { background-color: #ef4444; } }
+.btn-outline-success { border-color: #22c55e; &:hover { background-color: #22c55e; } }
+
+/* ===== Modals ===== */
+/* ===== Edit Note Modal Styling ===== */
+.modal {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-dialog {
+  max-width: 500px;
+  width: 90%;
+}
+
+.modal-content {
+  border-radius: 14px;
+  padding: 0;
+  border: none;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  background-color: #fff;
+}
+
+.modal-header, .modal-footer {
+  padding: 1rem 1.5rem;
+}
+
+.btn-close {
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 1.5rem; 
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; 
+  box-sizing: border-box;
+
+  .form-label {
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #e9ecef;;
+    padding: 0.5rem 0.75rem;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+
+    &:focus {
+      border-color: #ff4d8d;
+      box-shadow: 0 0 0 2px rgba(79,70,229,0.2);
+      outline: none;
+    }
+  }
+
+  textarea.form-control {
+    resize: vertical; 
+    min-height: 100px;
+  }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+}
+.modal-footer .btn {
+  min-width: 120px;      
+  padding: 0.65rem 1.4rem; 
+  font-size: 0.9rem;     
+  font-weight: 500;
+  border-radius: 14px;
+}
+.btn-secondary{
+  background-color: black;
+  color: white;
+  border-radius: 12px;
+}
+.btn-primary {
+  border-radius: 12px !important;
+}
+
+
+
+/* ===== Section Titles ===== */
+h5 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .table th, .table td { font-size: 13px; padding: 0.5rem 0.75rem; }
+}
+
+@media (max-width: 768px) {
+  .table th, .table td { font-size: 12px; padding: 0.5rem 0.5rem; }
+  .modal-body { padding: 1rem; }
+  h5 { font-size: 1rem; }
+
+  .modal-dialog {
+    max-width: 95%; // full width modal on small screens
+    margin: 1rem auto;
+  }
+
+  .btn { font-size: 1rem; padding: 0.4rem 0.8rem; }
+}
+
+@media (max-width: 480px) {
+  .table th, .table td { font-size: 11px; padding: 0.4rem 0.4rem; }
+  .card { padding: 1rem; }
+  .modal-body { padding: 0.8rem; }
+  .btn { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+}
+/* ===== Action Buttons (Profile Style) ===== */
+.btn-action {
+  background-color: transparent;
+  border: none;
+  color: #6c757d;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  &:hover {
+    background-color: #f1f1f1;
+    color: black
+  }
+
+  &.active {
+    background-color: #4f46e5;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  i {
+    font-size: 1rem;
+  }
+}
+

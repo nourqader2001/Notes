@@ -1,0 +1,59 @@
+<div class="collections-toolbar mb-3" *ngIf="!selectedCollection && !showCreate">
+  <button class="btn btn-primary" (click)="openCreate()">
+    <i class="bi bi-folder-plus"></i> New Collection
+  </button>
+</div>
+
+<!-- Create Collection -->
+<app-create-collection
+  *ngIf="showCreate && !selectedCollection"
+  (created)="onCreated($event)"
+  (close)="showCreate = false">
+</app-create-collection>
+
+<!-- Collection Cards -->
+<div class="notes-grid" *ngIf="!selectedCollection && !showCreate">
+  <app-collection-card
+  *ngFor="let collection of collections; trackBy: trackByCollection"
+  [collection]="collection"
+  [showRenameDuplicate]="(collection.collection_id ?? collection.id) + '' === duplicateRenameForId"
+  [duplicateName]="duplicateRenameName"
+  (closeDuplicate)="duplicateRenameForId=null; duplicateRenameName=''"
+  (renameAnyway)="confirmRenameAnyway()"
+  (edit)="editCollection(collection.id)"
+  (delete)="deleteCollection(collection.id)"
+  (open)="openCollectionNotes($event)"
+  (toggleFavorite)="onToggleFavorite($event)"
+  (rename)="onRenameCollection($event)"
+  (revokeAllShares)="onRevokeAllCollectionShares($event)"
+  (share)="openShareModal(collection)">
+</app-collection-card>
+
+
+  <div *ngIf="collections.length === 0" class="text-center py-5">
+     <div class="empty-shares-center">
+    <i class="bi bi-folder text-muted "></i>
+    <p class="mt-3">You have no collections yet.</p>
+     </div>
+  </div>
+</div>
+
+<!-- Collection Notes -->
+<ng-container *ngIf="selectedCollection">
+  <app-collection-notes
+    [collection]="selectedCollection"
+    (close)="closeCollectionNotes()"
+     (refreshAllNotes)="refreshAllNotes.emit()"
+    (collectionsChanged)="onCollectionNotesChanged($event)">
+  </app-collection-notes>
+</ng-container>
+
+<app-share-collection-modal
+  *ngIf="showShareModal"
+  [collection]="collectionToShare"
+  (share)="shareCollectionHandler($event)"
+  (close)="cancelShare()">
+</app-share-collection-modal>
+
+
+

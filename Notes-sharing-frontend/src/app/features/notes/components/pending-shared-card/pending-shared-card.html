@@ -1,0 +1,23 @@
+<div class="pending-shared-card">
+  <div class="card-content">
+    <div class="icon-wrapper">
+      <i class="bi bi-file-earmark-text"></i>
+    </div>
+    <div class="text-wrapper">
+      <p class="note-label">Pending Note</p>
+      <h5 class="note-title">{{ note.title }}</h5>
+      <small class="owner" *ngIf="note.owner_name">
+        <i class="bi bi-person-fill"></i> {{ note.owner_name }}
+      </small>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-action accept" (click)="onAccept()">
+      <i class="bi bi-check-lg"></i>
+    </button>
+    <button class="btn-action reject" (click)="onReject()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+</div>

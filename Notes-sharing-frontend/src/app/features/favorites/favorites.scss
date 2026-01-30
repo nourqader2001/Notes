@@ -1,0 +1,120 @@
+.favorites-wrapper {
+  padding: 0;
+  min-height:  auto;
+
+  .segmented-control {
+  display: flex;
+  position: relative;
+  background: #f1f5f9; 
+  padding: 4px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  border: 1px solid #e2e8f0;
+  margin: 11px auto;
+
+  .segment-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    z-index: 2;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #64748b;
+    transition: all 0.3s ease;
+
+    &.active { color: #ea4c89; }
+
+    .count-badge {
+      font-size: 10px;
+      background: rgba(234, 76, 137, 0.1);
+      color: #ea4c89;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 5px;
+    }
+  }
+
+  .segment-slider {
+    position: absolute;
+    top: 4px; left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    z-index: 1;
+  }
+}
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.25rem;
+    animation: fadeIn 0.4s ease-out;
+  }
+  .text-muted {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 330px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    color: #6c757d !important;
+
+    i {
+      font-size: 3.5rem;
+      color: #ffc1d3;
+      margin-bottom: 1rem;
+      animation: beat 1.5s infinite; 
+    }
+
+    &::after {
+      content: "No hearts captured yet! ❤";
+      display: block;
+      font-size: 0.85rem;
+      margin-top: 5px;
+      opacity: 0.7;
+    }
+  }
+}
+app-note-card, app-collection-card {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: block;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .favorites-wrapper {
+    padding: 1rem;
+    .notes-grid {
+      grid-template-columns: 1fr;
+    }
+    .segmented-control {
+        max-width: 100%;
+    }
+  }
+}

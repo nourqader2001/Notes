@@ -1,0 +1,15 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <div class="history-modal view-modal" (click)="$event.stopPropagation()">
+    <div class="modal-body">
+      <div class="view-content-wrapper">
+        <h2 class="view-note-title">{{ note?.title }}</h2>
+        <div class="view-note-body">{{ note?.content }}</div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-dark w-100" (click)="close.emit()">Close</button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,106 @@
+<div class="collection-card-wrapper" *ngIf="collection">
+  <div class="collection-card-main" (click)="onCardClick()">
+    
+    <div class="card-header-top">
+      <button class="favorite-btn" [class.active]="collection.is_favorited" (click)="onFavoriteClick($event)">
+        <i class="bi" [ngClass]="collection.is_favorited ? 'bi-heart-fill' : 'bi-heart'"></i>
+      </button>
+    </div>
+
+    <div class="card-body-content">
+      <div class="card-icon-box">
+        <i class="bi bi-folder2-open"></i>
+      </div>
+      <div class="card-text">
+        <label class="info-label">Collection</label>
+        <h5 class="collection-name">{{ collection.name }}</h5>
+        <div class="notes-badge">
+          <i class="bi bi-stickies"></i>
+          <span>{{ collection.notesCount || 0 }} Notes</span>
+        </div>
+      </div>
+    </div>
+
+   <div class="card-footer-bottom">
+  <div class="user-info-section" *ngIf="isShared && collection.owner_name">
+    <i class="bi bi-person-fill pink-icon"></i>
+    <span class="owner-name-text">{{ collection.owner_name }}</span>
+  </div>
+
+ <div class="dropdown-container" *ngIf="canShowMenu()" (click)="$event.stopPropagation()">
+  <button class="menu-dots-btn" (click)="toggleMenu($event)">
+    <i class="bi bi-three-dots-vertical"></i>
+  </button>
+
+  <div class="custom-dropdown-menu" [class.open]="isMenuOpen">
+
+    <!-- ✅ Rename: Owner OR Shared(Edit) -->
+    <button (click)="onRenameClick($event)">
+      <i class="bi bi-pencil-square"></i> Rename
+    </button>
+
+    <!-- ✅ Share: Owner ONLY -->
+    <button *ngIf="isOwnerCollection()" (click)="onShare(); $event.stopPropagation()">
+      <i class="bi bi-share"></i> Share
+    </button>
+
+    <!-- ✅ Revoke all: Owner ONLY -->
+    <button *ngIf="isOwnerCollection()" (click)="onRevokeAllSharesClick($event)">
+      <i class="bi bi-person-dash-fill"></i> Revoke all access
+    </button>
+
+    <hr *ngIf="isOwnerCollection()">
+
+    <!-- ✅ Delete: Owner ONLY -->
+    <button class="delete-opt" *ngIf="isOwnerCollection()" (click)="onDelete(); $event.stopPropagation()">
+      <i class="bi bi-trash3"></i> Delete
+    </button>
+
+  </div>
+</div>
+
+</div>
+  </div>
+
+  <div class="floating-rename-overlay" *ngIf="isRenaming" (click)="$event.stopPropagation()">
+    <div class="rename-card-content">
+      <div class="header-section">
+        <h5>Rename Collection</h5>
+        <button class="close-btn" (click)="cancelRename($event)">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+      
+      <div class="input-section">
+        <input type="text" 
+               [(ngModel)]="renameValue" 
+               (keyup.enter)="saveRename($event)" 
+               placeholder="Enter name..." 
+               autoFocus />
+      </div>
+
+      <div class="actions-section">
+        <button class="btn-discard" (click)="clearRename($event)">Clear</button>
+        <button class="btn-update" (click)="saveRename($event)">Update</button>
+      </div>
+      
+    </div>
+  </div>
+</div>
+<div *ngIf="showRenameDuplicate" class="dup-overlay" (click)="onCloseDuplicate($event)">
+  <div class="dup-card" (click)="$event.stopPropagation()">
+    <h6 class="fw-bold mb-2">Duplicate collection name</h6>
+
+    <p class="mb-3">
+      You already have a collection named "<b>{{ duplicateName }}</b>".
+      Change name or update anyway?
+    </p>
+
+    <div class="actions">
+      <button type="button" class="btn-custom btn-secondary-light" (click)="onCloseDuplicate($event)">
+        Change name
+      </button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,38 @@
+  <app-notes-navbar 
+    [currentUser]="currentUser" 
+    [pendingInvites]="pendingInvites" 
+    [sharesList]="sharesList">
+</app-notes-navbar>
+<div class="account-page d-flex justify-center">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+   <div class="slat-header user account-slat-header d-flex align-items-center gap-2 p-2">
+<ng-container *ngIf="currentUser">
+  <img class="photo-small" 
+       [src]="currentUser.profile_image ? 'http://localhost:3000/uploads/profile/' + currentUser.profile_image : defaultAvatar" 
+       alt="{{ currentUser?.name }}">
+</ng-container>
+
+  <div class="text-container">
+    <h2 class="display-name">{{ currentUser?.name }}</h2>
+    <p class="subtitle">Update your username and manage your account</p>
+  </div>
+</div>
+
+
+ <ul class="vertical-sidenav account-menu">
+      <li [class.active]="activeTab === 'view'" (click)="showView()">View Profile</li>
+      <li [class.active]="activeTab === 'edit'" (click)="showEdit()">Edit Profile</li>
+      <li [class.active]="activeTab === 'password'" (click)="showChangePassword()">Change Password</li>
+    </ul>
+  </div>
+
+    <div class="profile-container p-3">
+    <app-view-profile *ngIf="activeTab === 'view'"></app-view-profile>
+    <app-edit-profile *ngIf="activeTab === 'edit'"(saved)="updateCurrentUser($event)"></app-edit-profile>
+    <app-change-password *ngIf="activeTab === 'password'"></app-change-password>
+  </div>
+
+</div>
+

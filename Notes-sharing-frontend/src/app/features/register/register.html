@@ -1,0 +1,103 @@
+<ng-container *ngIf="formDisabled && !inviteSent; else formContent">
+  <div class="expired-wrapper">
+    <div class="expired-card">
+      <div class="expired-body text-center">
+        <div class="icon-container mb-4">
+          <div class="icon-pulse"></div>
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+        <h3 class="expired-title">Link No Longer Active</h3>
+        <p class="expired-text">
+          This registration link has expired, or you may be signed in with another account.
+        </p>
+        <div class="info-box mb-4">
+          <i class="bi bi-info-circle me-2"></i>
+          <span>Try signing out and clicking the link again, or request a new invitation.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<ng-template #formContent>
+  <div class="register-page d-flex justify-content-center align-items-center min-vh-100 bg-light p-3">
+    <div class="register-box shadow-lg rounded overflow-hidden bg-white" style="max-width: 550px; width: 100%;">
+      <div class="form-side p-4">
+        <h2 class="fw-bold mb-4 text-center">Sign Up</h2>
+
+        <div class="mb-3 text-center">
+          <img
+            [src]="previewImage || 'https://static.vecteezy.com/system/resources/thumbnails/009/292/244/small/default-avatar-icon-of-social-media-user-vector.jpg'"
+            (click)="fileInput.click()"
+            class="rounded-circle mb-2 shadow-sm"
+            style="width: 120px; height: 120px; object-fit: cover; cursor: pointer;"
+          >
+          <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+        </div>
+
+        <div *ngIf="errorMessage" class="error-box animate mt-2 text-danger d-flex align-items-center">
+          <i class="bi bi-exclamation-circle-fill me-2"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+
+          <div class="mb-3">
+            <input type="text" placeholder="Name" required [(ngModel)]="user.name" name="name"
+              class="form-control rounded border-secondary py-2" (ngModelChange)="validateName()">
+          </div>
+
+          <div class="mb-3">
+            <input type="email" placeholder="Email" required [(ngModel)]="user.email" name="email"
+              class="form-control rounded border-secondary py-2" [readonly]="isInviteLink" (ngModelChange)="validateEmail()">
+          </div>
+
+          <div class="mb-3">
+            <input type="password" placeholder="Password" required [(ngModel)]="user.password" name="password"
+              class="form-control rounded border-secondary py-2" (ngModelChange)="validatePassword()">
+          </div>
+
+          <div class="mb-3">
+            <input type="password" placeholder="Confirm Password" required [(ngModel)]="user.confirmPassword"
+              name="confirmPassword" class="form-control rounded border-secondary py-2" (ngModelChange)="validateConfirmPassword()">
+          </div>
+           <div class="mb-3" *ngIf="isInviteLink">
+              <input
+                type="text"
+                class="form-control rounded border-secondary py-2 bg-light"
+                value="User"
+                disabled
+              />
+           </div>
+            <div class="mb-3" *ngIf="!isInviteLink">
+              <select
+                id="role"
+                required
+                [(ngModel)]="user.role"
+                name="role"
+                class="form-select rounded border-secondary py-2"
+                (ngModelChange)="validateRole()">
+                <option value="" disabled>Select your role</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <input type="tel" placeholder="Phone Number" required [(ngModel)]="user.phone" name="phone"
+                class="form-control rounded border-secondary py-2" (ngModelChange)="validatePhone()">
+            </div>
+
+          <button class="btn btn-dark w-100 mt-3 py-2 rounded shadow-sm" [disabled]="loading || errorMessage">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ loading ? 'Registering...' : 'Register' }}
+          </button>
+
+        </form>
+
+        <p class="mt-3 text-center">
+          Already a member?
+          <a routerLink="/login" class="text-decoration-none text-dark fw-bold"> Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</ng-template>

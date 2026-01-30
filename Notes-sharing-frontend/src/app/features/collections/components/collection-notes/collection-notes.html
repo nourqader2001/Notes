@@ -1,0 +1,73 @@
+<div class="collection-notes-wrapper">
+  <div class="collection-page-header">
+  <!-- Title + Add Button -->
+  <div class="header-main-info">
+    <div class="collection-title-info">
+     <button class="back-icon-btn" type="button" (click)="goBack()" [disabled]="isLoading">
+       <div class="back-wrapper">
+         <i class="bi bi-arrow-left"></i>
+       </div>
+     </button>
+      <i class="bi bi-folder2-open folder-icon"></i>
+      <h4>{{ collection.name }}</h4>
+    </div>
+    <button class="btn-show-add-card" *ngIf="canCreateNote" (click)="isPopupOpen = true">
+      <i class="bi bi-plus-lg"></i>
+      <span>Add Note</span>
+    </button>
+  </div>
+</div>
+  <div class="overlay-card-backdrop" *ngIf="isPopupOpen" (click)="isPopupOpen = false">
+    <div class="floating-add-card" (click)="$event.stopPropagation()">
+      
+      <div class="card-header-flex">
+        <div class="title-group">
+          <h5>Create New Note</h5>
+          <p>Share your thoughts in {{ collection.name }}</p>
+        </div>
+        <button class="close-card" (click)="isPopupOpen = false">
+          <i class="bi bi-x-circle-fill"></i>
+        </button>
+      </div>
+
+      <div class="card-inputs">
+        <div class="input-wrapper">
+          <label>Note Title</label>
+          <input class="form-control" placeholder="What's this about?" [(ngModel)]="newTitle" />
+        </div>
+        
+        <div class="input-wrapper">
+          <label>Content</label>
+          <textarea class="form-control" rows="5" placeholder="Write your note here..." [(ngModel)]="newContent"></textarea>
+        </div>
+      </div>
+
+      <div class="card-footer-actions">
+        <button class="btn-cancel-flat" (click)="isPopupOpen = false">Discard</button>
+        <button class="btn-save-note" (click)="createNoteInCollection(); isPopupOpen = false" [disabled]="isCreating">
+          <span *ngIf="!isCreating">Add to Collection</span>
+          <span *ngIf="isCreating">Saving...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes-grid" *ngIf="!isLoading && notes.length > 0">
+    <div class="note-card" *ngFor="let note of notes">
+      <div class="note-header">
+        <h5 class="note-title">{{ note.title || 'Untitled' }}</h5>
+        <button class="remove-from-coll-btn" (click)="removeNote(note.id)" *ngIf="canCreateNote">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+      <p class="note-content">{{ note.content || 'No content' }}</p>
+      <div class="card-footer">
+        <div class="date-wrapper">
+          <span class="date">Saved in collection</span>
+          <span class="owner">{{ collection.name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

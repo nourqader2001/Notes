@@ -1,0 +1,16 @@
+<aside class="sidebar">
+  <div class="list-group list-group-flush">
+    <button
+      class="list-group-item list-group-item-action"
+      [class.active]="activeTab === 'users'"
+      (click)="changeTab('users')">
+      Users
+    </button>
+    <button
+      class="list-group-item list-group-item-action"
+      [class.active]="activeTab === 'notes'"
+      (click)="changeTab('notes')">
+      Notes
+    </button>
+  </div>
+</aside>

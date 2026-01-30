@@ -1,0 +1,59 @@
+<!-- Create Note -->
+<div *ngIf="!editingNote && showAddForm" class="note-form card p-4 mb-4 shadow-sm">
+   <button class="btn-close position-absolute top-0 end-0 m-3" (click)="onToggleForm()">
+  &times;
+</button>
+
+  <h3 class="mb-3">Create Note</h3>
+  <p>Start writing your thoughts</p>
+
+  <input type="text" class="form-control mb-3 rounded-pill"
+         [(ngModel)]="newNote.title"
+         placeholder="Note title" />
+
+  <textarea class="form-control mb-3 rounded"
+            [(ngModel)]="newNote.content"
+            placeholder="Write your note here..." rows="3">
+          
+  </textarea>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary"
+            [disabled]="!newNote.title || !newNote.content"
+            (click)="onCreate()">
+      <i class="bi bi-save me-2"></i> Save Note
+    </button>
+
+    <button class="btn btn-outline-primary" (click)="newNote.title=''; newNote.content=''">
+      Clear
+    </button>
+  </div>
+</div>
+
+<!-- Edit Note -->
+<div *ngIf="editingNote" class="note-form card p-4 mb-4 shadow-sm">
+  <h3 class="mb-3">Edit Note</h3>
+  <p>Make changes to your note</p>
+
+  <input type="text" class="form-control mb-3 rounded-pill"
+         [(ngModel)]="editingNote!.title"
+         placeholder="Edit title" />
+
+  <textarea class="form-control mb-3 rounded"
+            [(ngModel)]="editingNote!.content"
+            placeholder="Edit content" rows="3"></textarea>
+
+   <div class="btn-row">
+    <button class="btn btn-primary" (click)="onUpdate()">
+      <i class="bi bi-save me-2"></i> Save Changes
+    </button>
+
+    <button class="btn btn-outline-primary" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+</div>
+
+
+
+

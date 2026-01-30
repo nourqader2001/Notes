@@ -1,0 +1,24 @@
+<div class="admin-dashboard d-flex flex-column vh-100">
+  <!-- Navbar -->
+  <app-notes-navbar
+    [currentUser]="currentUser"
+    [pendingInvites]="pendingInvites"
+    [sharesList]="sharesList">
+  </app-notes-navbar>
+
+  <!-- Body -->
+  <div class="dashboard-body flex-grow-1">
+    <!-- Sidebar -->
+    <app-sidebar 
+     class="sidebar"
+      [activeTab]="activeTab" 
+      (tabChanged)="onTabChange($event)">
+    </app-sidebar>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 bg-light p-4 overflow-auto">
+      <app-users *ngIf="activeTab === 'users'"></app-users>
+      <app-notes *ngIf="activeTab === 'notes'"></app-notes>
+    </main>
+  </div>
+</div>

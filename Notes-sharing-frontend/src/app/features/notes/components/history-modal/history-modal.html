@@ -1,0 +1,54 @@
+<div *ngIf="show" class="modal-backdrop" (click)="close.emit()">
+  <div class="history-modal" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <div class="title-area">
+        <h5>History</h5>
+        <p>Track updates and modifications</p>
+      </div>
+      <button class="btn-close-custom" (click)="close.emit()">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div *ngIf="isHistoryLoading" class="loading-state text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="mt-2 text-muted">Syncing history...</p>
+      </div>
+
+      <div class="timeline" *ngIf="!isHistoryLoading">
+        <div *ngIf="history.length === 0" class="empty-state text-center py-5 text-muted">
+          No history recorded.
+        </div>
+
+        <div *ngFor="let h of history" class="timeline-item">
+          <div class="timeline-marker">
+            <div class="dot" [attr.data-action]="h.action"></div>
+          </div>
+
+          <div class="timeline-card">
+            <div class="card-head">
+              <span class="action-label">{{ getHistoryTitle(h) }}</span>
+              <span class="timestamp">{{ h.timestamp | date:'shortTime' }}</span>
+            </div>
+
+            <div class="user-tag">
+              by <span class="name">{{ h.user_name }}</span>
+            </div>
+
+            <div class="changes-box" *ngIf="getHistoryChanges(h).length > 0">
+              <ul class="change-list mb-0">
+                <li *ngFor="let c of getHistoryChanges(h)">{{ c }}</li>
+              </ul>
+            </div>
+
+            <div class="date-footer">{{ h.timestamp | date:'mediumDate' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-done" (click)="close.emit()">Done</button>
+    </div>
+  </div>
+</div>

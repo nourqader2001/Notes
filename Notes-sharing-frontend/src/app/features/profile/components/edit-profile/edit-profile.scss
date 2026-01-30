@@ -1,0 +1,245 @@
+.profile-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212529;
+  margin: 0;
+ text-transform: capitalize;
+}
+.profile-subtitle {
+  font-weight: 500;
+  color: #6c757d;
+}
+
+/* =======================
+   Profile Image Wrapper
+   ======================= */
+.profile-image-wrapper {
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  gap: 1rem;
+  text-transform: capitalize;
+
+  .profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #dee2e6;
+    display: block;
+    transition: transform 0.2s, border-color 0.2s;
+
+    &:hover {
+      transform: scale(1.05);
+      border-color: #fce4f0;
+    }
+  }
+  .sep{
+    margin: 0 2px;
+    color: #dbdbde;
+    font-weight: normal;
+    text-shadow: none;
+  }
+
+  .edit-icon {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: rgba(0,0,0,0.6);
+    color: #fff;
+    border-radius: 50%;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: #f0f0f0;
+      color: #343a40; 
+    }
+
+    i {
+      font-size: 14px;
+    }
+  }
+
+  .image-menu {
+    position: absolute;
+    bottom: -70px;
+    right: 0;
+    // width: 140px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 100;
+    transition: all 0.2s ease-in-out;
+
+    .dropdown-item {
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: background 0.2s ease, color 0.2s ease;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        background: #f8f8f8;
+        color: #343a40;
+      }
+
+      &.text-danger {
+        color: #dc3545;
+
+        &:hover {
+          background: #fdecea;
+          color: #b71c1c;
+        }
+      }
+    }
+  }
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+
+/* =======================
+   Backdrop for Dropdown
+   ======================= */
+.dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 50;
+}
+
+/* =======================
+   Input File Hidden
+   ======================= */
+input[type="file"] {
+  display: none !important;
+}
+
+.info-card {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: #fff;
+  flex-direction: column; 
+  border: 1px solid #e9ecef;
+  gap: 0.5rem;   
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  margin-bottom: 0.75rem;
+
+  &:focus-within {
+    border-color: #ff4d8d;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .info-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6c757d;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+
+  .form-control {
+    border: none;
+    display: block;
+    padding: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #212529;
+    background: transparent;
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    &::placeholder {
+      color: #adb5bd;
+      font-weight: 400;
+    }
+  }
+}
+
+
+/* =======================
+   Buttons
+   ======================= */
+
+   .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+ button.btn {
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: 0.2s ease;
+      border: 1px solid #000;
+      background-color: #111;
+      color: #fff;
+      cursor: pointer;
+
+      &:disabled {
+        background-color: #6c757d;
+        color: #e9ecef;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+
+
+
+
+.error-text {
+  color: #dc3545;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* =======================
+   Toast Messages
+   ======================= */
+.toast-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 0.75rem 1.2rem;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.3s ease-in-out;
+
+  &.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-toast {
+  background-color: #4caf50; 
+}
+
+.error-toast {
+  background-color: #f44336; 
+}

@@ -1,0 +1,49 @@
+<div class="modal-backdrop" *ngIf="collection">
+  <div class="share-card">
+    <!-- Header -->
+    <div class="card-header">
+      <h4>Share Collection</h4>
+      <p><strong>Name:</strong> {{ collection.name }}</p>
+    </div>
+    <!-- Emails Chips -->
+    <label class="form-label">Recipient Emails</label>
+    <div class="emails-chips-container" (click)="emailInputRef.focus()">
+      <span class="email-chip" *ngFor="let email of emails">
+        {{ email }}
+        <button class="remove-chip" (click)="removeEmail(email)">×</button>
+      </span>
+      <input
+        #emailInputRef
+        type="text"
+        class="chip-input"
+        [(ngModel)]="emailInput"
+        (keydown.enter)="addEmailFromInput($event)"
+        (keydown.,)="addEmailFromInput($event)"
+        placeholder="Add email..."
+      />
+    </div>
+    <!-- Permissions -->
+    <label class="form-label mt-3">Permission Level</label>
+    <div class="permission-options d-flex flex-column mb-3">
+      <button type="button" class="btn minimal-btn mb-2"
+        [ngClass]="{'btn-primary': permission==='view','btn-outline': permission!=='view'}"
+        (click)="permission='view'">
+        View Only
+      </button>
+      <button type="button" class="btn minimal-btn mb-2"
+        [ngClass]="{'btn-primary': permission==='edit','btn-outline': permission!=='edit'}"
+        (click)="permission='edit'">
+        Can Edit
+      </button>
+    </div>
+    <small class="text-muted d-block mb-3">
+      <span *ngIf="permission==='view'">Can read the note content</span>
+      <span *ngIf="permission==='edit'">Can read and modify the note</span>
+    </small>
+    <div class="d-flex justify-content-end gap-2">
+      <button class="minimal-btn" [disabled]="emails.length === 0" (click)="onShare()">Share</button>
+      <button class="minimal-btn" (click)="close.emit()">Cancel</button>
+    </div>
+  </div>
+</div>
+
